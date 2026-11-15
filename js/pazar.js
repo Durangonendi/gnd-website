@@ -174,9 +174,9 @@
         specLine +
         (r.fiyat ? "<p>" + escapeHtml(r.fiyat) + "</p>" : "") +
         (aciklama ? "<p>" + escapeHtml(aciklama.slice(0, 120)) + (aciklama.length > 120 ? "…" : "") + "</p>" : "") +
-        '<a class="btn btn-primary" style="width:100%;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/905550708034?text=' +
+        '<a class="btn btn-primary pazar-wa-btn" style="width:100%;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/905550708034?text=' +
         encodeURIComponent("Merhaba, \"" + r.baslik + "\" ilanı/talebi hakkında bilgi almak istiyorum.") +
-        '" onclick="event.stopPropagation()">' + t("waBtn") + "</a>" +
+        '">' + t("waBtn") + "</a>" +
         "</div>"
       );
     }).join("");
@@ -433,6 +433,7 @@
     });
 
     document.getElementById("pazarList").addEventListener("click", function (e) {
+      if (e.target.closest(".pazar-wa-btn")) return; // WhatsApp butonu: kart detayini acma (eskiden inline onclick ile yapiliyordu, CSP engelliyordu)
       var cardLink = e.target.closest("a.pazar-card-link");
       if (cardLink) e.preventDefault();
       var card = e.target.closest(".pazar-clickable");
