@@ -407,7 +407,7 @@ HEADER = """<header class="site-header">
         <option value="en">EN</option>
         <option value="tr">TR</option>
       </select>
-      <a class="btn btn-primary header-cta" href="https://wa.me/{wa}?text={wa_generic}" target="_blank" rel="noopener">
+      <a class="btn btn-primary header-cta" href="https://wa.me/{wa}?text={wa_generic}" data-href-tr="https://wa.me/{wa}?text={wa_generic_tr}" target="_blank" rel="noopener">
         <span data-tr="Teklif Al">Get a Quote</span>
       </a>
     </div>
@@ -422,7 +422,7 @@ FOOTER = """<footer class="site-footer">
   </div>
 </footer>
 
-<a href="https://wa.me/{wa}?text={wa_generic}" class="floating-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+<a href="https://wa.me/{wa}?text={wa_generic}" data-href-tr="https://wa.me/{wa}?text={wa_generic_tr}" class="floating-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 18.2a8.15 8.15 0 0 1-4.2-1.15l-.3-.18-3.1.95.95-3-.2-.32A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.13-1.45-.72-1.68-.8-.22-.08-.39-.13-.55.13-.16.25-.63.8-.78.97-.14.16-.28.18-.53.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.14-.25-.02-.39.11-.51.11-.11.25-.28.37-.42.13-.14.17-.25.25-.4.08-.16.04-.3-.02-.42-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.25-.85.83-.85 2.03s.87 2.36 1 2.52c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.5.58.19 1.11.16 1.53.1.47-.07 1.45-.6 1.65-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>
   <span data-tr="Canlı Destek">Live Support</span>
 </a>"""
@@ -548,6 +548,9 @@ def wa_link_text(text):
     return quote(text)
 
 
+WA_GENERIC_TR = wa_link_text("Merhaba, GND Machinery hakkında daha fazla bilgi almak istiyorum.")
+
+
 MACHINE_INFO_SECTION = """<section class="categories-section">
   <div class="section-inner">
     <h2 data-tr="Performans ve Kullanım Alanı Genel Bakışı">Performance &amp; Application Overview</h2>
@@ -596,8 +599,8 @@ SERVICE_INFO_SECTION = """<section class="categories-section">
 def build_pages(items, out_dir, group_title, url_prefix, root, cross_link_target_prefix, cross_links_list, kind):
     os.makedirs(out_dir, exist_ok=True)
     wa_generic = wa_link_text("Hi, I'd like more information about GND Machinery.")
-    header = HEADER.format(root=root, wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
-    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
+    header = HEADER.format(root=root, wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
+    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
     benefits_html = "\n      ".join(
         BENEFIT_CARD.format(title=t, text=x, title_tr=esc(tt), text_tr=esc(tx))
         for t, x, tt, tx in BENEFITS
@@ -748,8 +751,8 @@ def build_calculator_pages(root_dir):
     out_dir = os.path.join(root_dir, "hesaplama-araclari")
     os.makedirs(out_dir, exist_ok=True)
     wa_generic = wa_link_text("Hi, I'd like more information about GND Machinery.")
-    header = HEADER.format(root="../", wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
-    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
+    header = HEADER.format(root="../", wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
+    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
 
     for slug, name, name_tr, meta_desc, meta_desc_tr, intro, intro_tr, calc_type, form_html, approximate in CALCULATORS:
         sibling_parts = []
@@ -1092,8 +1095,8 @@ MACHINE_SPEC_PAGE_TEMPLATE = """<!DOCTYPE html>
 
 def build_machine_spec_pages(root_dir):
     wa_generic = wa_link_text("Hi, I'd like more information about GND Machinery.")
-    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
-    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
+    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
+    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
     compare_titles = {slug: title for slug, title, *_ in COMPARISONS}
     category_names = {slug: tr[0] for slug, name, meta, intro, icon, img, specs, tr in MACHINES}
 
@@ -1199,8 +1202,8 @@ COMPARISON_DETAIL_LINKS_BLOCK = """<div class="calc-panel" style="margin-top:24p
 def build_comparison_pages(root_dir):
     out_dir = root_dir
     wa_generic = wa_link_text("Hi, I'd like more information about GND Machinery.")
-    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
-    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
+    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
+    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
     spec_slug_by_name = {name: slug for slug, name, *_ in MACHINE_SPECS}
 
     for slug, title, meta_desc, machine_a, machine_b, spec_rows, sources in COMPARISONS:
@@ -1301,8 +1304,8 @@ TEKLIF_PAGE_TEMPLATE = """<!DOCTYPE html>
 
 def build_teklif_page(root_dir):
     wa_generic = wa_link_text("Hi, I'd like more information about GND Machinery.")
-    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
-    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
+    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
+    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
     options = "\n            ".join(
         f'<option value="{slug}">{name_tr}</option>' for slug, name, *_rest, tr in MACHINES
         for name_tr in [tr[0]]
@@ -1597,8 +1600,8 @@ PAZAR_PAGE_TEMPLATE = """<!DOCTYPE html>
 
 def build_market_pages(root_dir):
     wa_generic = wa_link_text("Hi, I'd like more information about GND Machinery.")
-    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
-    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
+    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
+    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
 
     with open(os.path.join(root_dir, "pazar.html"), "w", encoding="utf-8") as f:
         f.write(PAZAR_PAGE_TEMPLATE.format(site_name=SITE_NAME, base_url=BASE_URL, header=header, footer=footer))
@@ -1611,8 +1614,8 @@ def build_market_pages(root_dir):
 
 def build_auth_pages(root_dir):
     wa_generic = wa_link_text("Hi, I'd like more information about GND Machinery.")
-    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
-    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
+    header = HEADER.format(root="", wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
+    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
 
     with open(os.path.join(root_dir, "giris.html"), "w", encoding="utf-8") as f:
         f.write(GIRIS_PAGE_TEMPLATE.format(site_name=SITE_NAME, base_url=BASE_URL, header=header, footer=footer))
@@ -1857,8 +1860,8 @@ def build_blog_pages(root_dir):
     out_dir = os.path.join(root_dir, "blog")
     os.makedirs(out_dir, exist_ok=True)
     wa_generic = wa_link_text("Hi, I'd like more information about GND Machinery.")
-    header = HEADER.format(root="../", wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
-    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic)
+    header = HEADER.format(root="../", wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
+    footer = FOOTER.format(wa=WHATSAPP_NUMBER, wa_generic=wa_generic, wa_generic_tr=WA_GENERIC_TR)
 
     CTA_BY_LANG = {
         "tr": {

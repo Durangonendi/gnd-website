@@ -39,7 +39,7 @@
         <option value="en">EN</option>
         <option value="tr">TR</option>
       </select>
-      <a class="btn btn-primary header-cta" href="https://wa.me/905550708034?text=Hi%2C%20I%27d%20like%20more%20information%20about%20GND%20Machinery." target="_blank" rel="noopener">
+      <a class="btn btn-primary header-cta" href="https://wa.me/905550708034?text=Hi%2C%20I%27d%20like%20more%20information%20about%20GND%20Machinery." data-href-tr="https://wa.me/905550708034?text=Merhaba%2C%20GND%20Machinery%20hakk%C4%B1nda%20daha%20fazla%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
         <span data-tr="Teklif Al" data-en="Get a Quote">Teklif Al</span>
       </a>
     </div>
@@ -71,6 +71,7 @@
       <h3 style="margin-top:0" data-tr="Talep Oluşturmak İçin Giriş Yapın" data-en="Log In to Create a Request">Talep Oluşturmak İçin Giriş Yapın</h3>
       <p class="calc-note" data-tr="İlan veya talep oluşturmak için önce üye girişi yapmanız gerekiyor." data-en="You need to log in as a member before creating a listing or request.">İlan veya talep oluşturmak için önce üye girişi yapmanız gerekiyor.</p>
       <a href="giris.html" class="btn btn-primary" style="width:100%" data-tr="Giriş Yap / Üye Ol →" data-en="Log In / Sign Up →">Giriş Yap / Üye Ol →</a>
+      <p class="calc-note" style="margin-top:10px;text-align:center" data-tr="Üye olmadan ilerlemek mi istiyorsunuz? Makine/ataşman/parça bilgisi ve fotoğraflarını doğrudan &lt;a href=&quot;https://wa.me/905550708034&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;WhatsApp'tan&lt;/a&gt; gönderin, ilanınızı sizin yerinize oluşturalım." data-en="Prefer not to sign up? Send your machine/attachment/part details and photos directly on &lt;a href=&quot;https://wa.me/905550708034&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;WhatsApp&lt;/a&gt; and we'll create the listing for you.">Üye olmadan ilerlemek mi istiyorsunuz? Makine/ataşman/parça bilgisi ve fotoğraflarını doğrudan <a href="https://wa.me/905550708034" target="_blank" rel="noopener">WhatsApp'tan</a> gönderin, ilanınızı sizin yerinize oluşturalım.</p>
     </div>
 
     <div id="pazarWizardTrigger" class="calc-panel" style="text-align:center;display:none">
@@ -122,12 +123,17 @@
 
       <div class="calc-field">
         <label for="pazarBaslik" id="pazarBaslikLabel" data-tr="Makine / Parça Adı" data-en="Machine / Part Name">Makine / Parça Adı</label>
-        <input type="text" id="pazarBaslik" required data-tr-placeholder="Örn: 2019 model mini ekskavatör" placeholder="Örn: 2019 model mini ekskavatör" data-placeholder-en="e.g. 2019 model mini excavator">
+        <input type="text" id="pazarBaslik" required data-tr-placeholder="Örn: Yanmar ViO35-6B mini ekskavatör (marka ve tam model yazın)" placeholder="Örn: Yanmar ViO35-6B mini ekskavatör (marka ve tam model yazın)" data-placeholder-en="e.g. Yanmar ViO35-6B mini excavator (include brand and full model)">
       </div>
 
       <div class="calc-field" id="pazarAltKategoriWrap" style="display:none">
         <label for="pazarAltKategori" data-tr="Alt Kategori" data-en="Subcategory">Alt Kategori</label>
         <select id="pazarAltKategori"></select>
+      </div>
+
+      <div class="calc-field">
+        <label for="pazarIl" data-tr="İl" data-en="City / Province">İl</label>
+        <input type="text" id="pazarIl" data-tr-placeholder="Örn: Mersin" placeholder="Örn: Mersin" data-placeholder-en="e.g. Mersin">
       </div>
 
       <div class="calc-field-pair">
@@ -158,9 +164,19 @@
         </div>
       </div>
 
-      <div class="calc-field">
-        <label for="pazarFiyat" id="pazarFiyatLabel" data-tr="Fiyat Beklentisi" data-en="Expected Price">Fiyat Beklentisi</label>
-        <input type="text" id="pazarFiyat" data-tr-placeholder="Örn: 850.000 TL veya pazarlıklı" placeholder="Örn: 850.000 TL veya pazarlıklı" data-placeholder-en="e.g. 850,000 TL or negotiable">
+      <div class="calc-field-pair">
+        <div class="calc-field">
+          <label for="pazarFiyat" id="pazarFiyatLabel" data-tr="Fiyat Beklentisi" data-en="Expected Price">Fiyat Beklentisi</label>
+          <input type="text" id="pazarFiyat" data-tr-placeholder="Örn: 850.000 TL veya pazarlıklı" placeholder="Örn: 850.000 TL veya pazarlıklı" data-placeholder-en="e.g. 850,000 TL or negotiable">
+        </div>
+        <div class="calc-field">
+          <label for="pazarKdv" data-tr="KDV Durumu" data-en="VAT Status">KDV Durumu</label>
+          <select id="pazarKdv">
+            <option value="" data-tr="Belirtilmedi" data-en="Not specified">Belirtilmedi</option>
+            <option value="KDV Dahil" data-tr="KDV Dahil" data-en="VAT Included">KDV Dahil</option>
+            <option value="KDV Hariç" data-tr="KDV Hariç" data-en="VAT Excluded">KDV Hariç</option>
+          </select>
+        </div>
       </div>
 
       <div class="calc-field">

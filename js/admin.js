@@ -58,6 +58,7 @@
       } else {
         actions =
           '<div class="admin-actions">' +
+          (r.onay_durumu === "yayinda" ? '<button class="admin-btn-approve" data-action="confirm" data-id="' + r.id + '">Hâlâ Güncel (Teyit Et)</button>' : "") +
           '<button class="admin-btn-undo" data-action="pending" data-id="' + r.id + '">Bekleyene Al</button>' +
           "</div>";
       }
@@ -77,11 +78,11 @@
       return (
         '<div class="admin-card">' +
         '<div class="admin-card-top"><strong>' + esc(r.baslik) + "</strong>" + badgeFor(r.onay_durumu) + "</div>" +
-        '<div class="admin-row">' + typeLabel + (r.durum_bilgisi ? " · " + esc(r.durum_bilgisi) : "") + (r.fiyat ? " · " + esc(r.fiyat) : "") + (r.alt_kategori ? " · " + esc(r.alt_kategori) : "") + kategoriSelect + "</div>" +
-        '<div class="admin-row"><b>Kişi:</b> ' + esc(r.ad_soyad) + " · <b>Tel:</b> " + esc(r.telefon) + "</div>" +
+        '<div class="admin-row">' + typeLabel + (r.durum_bilgisi ? " · " + esc(r.durum_bilgisi) : "") + (r.fiyat ? " · " + esc(r.fiyat) : "") + (r.kdv_durumu ? " · " + esc(r.kdv_durumu) : "") + (r.alt_kategori ? " · " + esc(r.alt_kategori) : "") + kategoriSelect + "</div>" +
+        '<div class="admin-row"><b>Kişi:</b> ' + esc(r.ad_soyad) + " · <b>Tel:</b> " + esc(r.telefon) + (r.il ? " · <b>İl:</b> " + esc(r.il) : "") + "</div>" +
         (r.aciklama ? '<div class="admin-row">' + esc(displayAciklama(r.aciklama)) + "</div>" : "") +
         photoHtml +
-        '<div class="admin-row" style="color:var(--text-muted,#888)">' + fmtDate(r.created_at) + "</div>" +
+        '<div class="admin-row" style="color:var(--text-muted,#888)">' + fmtDate(r.created_at) + (r.son_teyit_tarihi ? " · Son teyit: " + fmtDate(r.son_teyit_tarihi) : "") + "</div>" +
         actions +
         "</div>"
       );
@@ -108,6 +109,12 @@
       alert("Hata: " + error.message);
       return;
     }
+    loadPazar();
+  }
+
+  async function confirmStillValid(id) {
+    var { error } = await window.gndSupabase.from("market_requests").update({ son_teyit_tarihi: new Date().toISOString() }).eq("id", id);
+    if (error) { alert("Hata: " + error.message); return; }
     loadPazar();
   }
 
@@ -190,6 +197,7 @@
       if (action === "approve") setStatus(id, "yayinda");
       else if (action === "reject") setStatus(id, "reddedildi");
       else if (action === "pending") setStatus(id, "beklemede");
+      else if (action === "confirm") confirmStillValid(id);
     });
 
     document.getElementById("pazarList").addEventListener("change", function (e) {

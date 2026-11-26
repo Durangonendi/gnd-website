@@ -56,6 +56,28 @@
     return hits.length;
   }
 
+  // Varsayilan (filtresiz, aramasiz) vitrinde tek bir kategori (orn. art
+  // arda eklenen cok sayida atasman ilani) ilk sirlari domine etmesin diye
+  // kategoriler arasinda sirayla (round-robin) karistirir.
+  function diversifyByKategori(list) {
+    var groups = {};
+    var order = [];
+    list.forEach(function (r) {
+      var k = r.kategori || "diger";
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(r);
+    });
+    var result = [];
+    var i = 0;
+    while (result.length < list.length) {
+      order.forEach(function (k) {
+        if (groups[k][i]) result.push(groups[k][i]);
+      });
+      i++;
+    }
+    return result;
+  }
+
   function render() {
     var q = search ? search.value.trim().toLocaleLowerCase("tr") : "";
     var list = all.filter(function (r) {
@@ -64,6 +86,7 @@
       var hay = [r.baslik, r.marka, r.model, r.alt_kategori, r.durum_bilgisi, r.model_yili, r.tonaj].join(" ").toLocaleLowerCase("tr");
       return hay.indexOf(q) !== -1;
     });
+    if (filter === "all" && !q) list = diversifyByKategori(list);
     var pageHits = renderPages(q);
     grid.innerHTML = list.map(function (r) {
       var img = photoOf(r);

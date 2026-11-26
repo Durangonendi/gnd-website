@@ -36,6 +36,9 @@
     factMotorSaati: { tr: "Motor Saati", en: "Working Hours" },
     factTonaj: { tr: "Tonaj", en: "Tonnage" },
     factYakit: { tr: "Yakıt Tipi", en: "Fuel Type" },
+    factIl: { tr: "İl", en: "Location" },
+    factKdv: { tr: "KDV Durumu", en: "VAT Status" },
+    factSonTeyit: { tr: "Son Teyit", en: "Last Confirmed" },
     aciklamaGoster: { tr: "Açıklamayı Göster", en: "Show Description" },
   };
 
@@ -142,6 +145,29 @@
     return aciklama;
   }
 
+  // Varsayilan ("Tumu") gorunumde tek bir kategori (orn. ayni anda art arda
+  // eklenen cok sayida atasman ilani) vitrini domine etmesin diye, kategoriler
+  // arasinda sirayla (round-robin) karistirir; her kategorinin kendi ici
+  // kronolojik sirasi korunur.
+  function diversifyByKategori(list) {
+    var groups = {};
+    var order = [];
+    list.forEach(function (r) {
+      var k = r.kategori || "diger";
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(r);
+    });
+    var result = [];
+    var i = 0;
+    while (result.length < list.length) {
+      order.forEach(function (k) {
+        if (groups[k][i]) result.push(groups[k][i]);
+      });
+      i++;
+    }
+    return result;
+  }
+
   function renderListings() {
     var listEl = document.getElementById("pazarList");
     var filtered = allListings.filter(function (r) {
@@ -150,6 +176,9 @@
       if (currentDurum !== "all" && r.durum_bilgisi !== currentDurum) return false;
       return true;
     });
+    if (currentFilter === "all" && currentKategori === "all" && currentDurum === "all") {
+      filtered = diversifyByKategori(filtered);
+    }
     if (filtered.length === 0) {
       listEl.innerHTML = "<p>" + t("noListings") + "</p>";
       return;
@@ -164,7 +193,7 @@
       var kategoriHtml = r.kategori && KATEGORI_LABEL_KEY[r.kategori]
         ? '<span class="pazar-kategori-badge">' + t(KATEGORI_LABEL_KEY[r.kategori]) + "</span>"
         : "";
-      var specBits = [r.model_yili, r.motor_saati, r.tonaj, r.yakit_tipi].filter(Boolean).map(escapeHtml);
+      var specBits = [r.model_yili, r.motor_saati, r.tonaj, r.yakit_tipi, r.il].filter(Boolean).map(escapeHtml);
       var specLine = specBits.length ? "<p>" + specBits.join(" · ") + "</p>" : "";
       return (
         '<div class="category-card pazar-clickable" data-id="' + r.id + '">' +
@@ -175,7 +204,7 @@
         (r.fiyat ? "<p>" + escapeHtml(r.fiyat) + "</p>" : "") +
         (aciklama ? "<p>" + escapeHtml(aciklama.slice(0, 120)) + (aciklama.length > 120 ? "…" : "") + "</p>" : "") +
         '<a class="btn btn-primary pazar-wa-btn" style="width:100%;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/905550708034?text=' +
-        encodeURIComponent("Merhaba, \"" + r.baslik + "\" ilanı/talebi hakkında bilgi almak istiyorum.") +
+        encodeURIComponent(waAskText(r)) +
         '">' + t("waBtn") + "</a>" +
         "</div>"
       );
@@ -209,6 +238,18 @@
     return prefix + "-" + String(r.id).slice(0, 6).toUpperCase();
   }
 
+  function listingUrl(r) {
+    return location.origin + "/pazar.html?id=" + encodeURIComponent(r.id);
+  }
+
+  function waAskText(r) {
+    var kod = ilanKodu(r);
+    var url = listingUrl(r);
+    return getLang() === "tr"
+      ? "Merhaba, " + kod + " kodlu \"" + r.baslik + "\" ilanı hâlâ güncel mi? " + url
+      : "Hi, is listing " + kod + " (\"" + r.baslik + "\") still available? " + url;
+  }
+
   function openDetay(id) {
     var r = allListings.find(function (x) { return String(x.id) === String(id); });
     if (!r) return;
@@ -218,8 +259,7 @@
     var kategoriHtml = r.kategori && KATEGORI_LABEL_KEY[r.kategori]
       ? '<span class="pazar-kategori-badge">' + t(KATEGORI_LABEL_KEY[r.kategori]) + "</span>"
       : "";
-    var waHref = "https://wa.me/905550708034?text=" +
-      encodeURIComponent("Merhaba, \"" + r.baslik + "\" ilanı/talebi hakkında bilgi almak istiyorum.");
+    var waHref = "https://wa.me/905550708034?text=" + encodeURIComponent(waAskText(r));
 
     var mainImg = photos.length
       ? '<img class="pazar-detay-gallery-main" id="pazarDetayMain" src="' + escapeHtml(photos[0]) + '">'
@@ -243,7 +283,10 @@
     if (r.motor_saati) facts.push([t("factMotorSaati"), escapeHtml(r.motor_saati)]);
     if (r.tonaj) facts.push([t("factTonaj"), escapeHtml(r.tonaj)]);
     if (r.yakit_tipi) facts.push([t("factYakit"), escapeHtml(r.yakit_tipi)]);
+    if (r.il) facts.push([t("factIl"), escapeHtml(r.il)]);
+    if (r.kdv_durumu) facts.push([t("factKdv"), escapeHtml(r.kdv_durumu)]);
     facts.push([t("factTarih"), fmtTarih(r.created_at)]);
+    if (r.son_teyit_tarihi) facts.push([t("factSonTeyit"), fmtTarih(r.son_teyit_tarihi)]);
 
     var split = splitAciklamaFacts(aciklama);
     split.pairs.forEach(function (p) {
@@ -523,6 +566,8 @@
         tonaj: document.getElementById("pazarTonaj").value.trim() || null,
         yakit_tipi: document.getElementById("pazarYakit").value || null,
         fiyat: document.getElementById("pazarFiyat").value.trim() || null,
+        il: document.getElementById("pazarIl").value.trim() || null,
+        kdv_durumu: document.getElementById("pazarKdv").value || null,
         aciklama: document.getElementById("pazarAciklama").value.trim() || null,
         foto_urls: fotoUrls.length ? fotoUrls : null,
       };
