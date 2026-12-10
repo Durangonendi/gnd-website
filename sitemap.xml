@@ -170,6 +170,11 @@
     <loc>https://gndmachinery.com/blog/is-makinesi-yedek-parca-rehberi.html</loc>
   </url>
   <url>
+    <loc>https://gndmachinery.com/en/pazar.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://gndmachinery.com/en/used-heavy-equipment-for-sale-turkey.html</loc>
   </url>
   <url>

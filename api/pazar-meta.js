@@ -100,6 +100,32 @@ export default async function handler(req, res) {
     jsonLd = '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, "\\u003c") + "</script>\n";
   }
 
+  // Generic FAQ schema for the hub page (not per-listing) targeting international-buyer intent
+  if (!id) {
+    const faq = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Yurt dışından alım yapabilir miyim?",
+          acceptedAnswer: { "@type": "Answer", text: "Evet. GND Makine Pazarı dünyanın her yerinden alıcılarla çalışır. Makine, hedef ülke ve zamanlama bilgisini WhatsApp'tan iletin, tedarik, evrak ve lojistik sürecinde yanınızda olalım." },
+        },
+        {
+          "@type": "Question",
+          name: "İhracat ve kargo sürecini GND mi yönetiyor?",
+          acceptedAnswer: { "@type": "Answer", text: "Anlaşma sağlandıktan sonra lojistik süreçte (ihracat evrakları, nakliye firmasıyla koordinasyon dahil) GND yanınızda olur. Kargo ve ihracat şartları her işlem için ayrıca belirlenir." },
+        },
+        {
+          "@type": "Question",
+          name: "İlan vermek ücretli mi?",
+          acceptedAnswer: { "@type": "Answer", text: "Hayır, ilan/talep oluşturmak tamamen ücretsizdir — yerli ya da yabancı fark etmez. Satış gerçekleşirse komisyon, satılan ürüne göre belirlenir ve işlem öncesi taraflara bildirilir." },
+        },
+      ],
+    };
+    jsonLd += '<script type="application/ld+json">' + JSON.stringify(faq).replace(/</g, "\\u003c") + "</script>\n";
+  }
+
   const metaTags =
     robotsTag +
     jsonLd +
