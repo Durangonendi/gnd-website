@@ -389,6 +389,7 @@ HEADER = """<header class="site-header">
       <a href="{root}index.html#home" data-tr="Ana Sayfa">Home</a>
       <a href="{root}index.html#categories" data-tr="Makineler">Machines</a>
       <a href="{root}index.html#spareparts" data-tr="Yedek Parça">Spare Parts</a>
+      <a href="{root}parca.html" data-tr="Parça Kataloğu">Parts Catalog</a>
       <div class="nav-dropdown">
         <button type="button" class="nav-dropdown-toggle" data-tr="Daha Fazla ▾">More ▾</button>
         <div class="nav-dropdown-menu">
@@ -2001,7 +2002,7 @@ if __name__ == "__main__":
     print("Blog pages:")
     all_blog_posts = build_blog_pages(root_dir)
 
-    urls = [(f"{BASE_URL}/", "weekly", "1.0"), (f"{BASE_URL}/kurumsal.html", "monthly", "0.6"), (f"{BASE_URL}/blog/index.html", "weekly", "0.7"), (f"{BASE_URL}/pazar.html", "daily", "0.7"), (f"{BASE_URL}/teklif-al.html", "monthly", "0.8"), (f"{BASE_URL}/giris.html", "yearly", "0.3")]
+    urls = [(f"{BASE_URL}/", "weekly", "1.0"), (f"{BASE_URL}/kurumsal.html", "monthly", "0.6"), (f"{BASE_URL}/blog/index.html", "weekly", "0.7"), (f"{BASE_URL}/pazar.html", "daily", "0.7"), (f"{BASE_URL}/parca.html", "daily", "0.7"), (f"{BASE_URL}/teklif-al.html", "monthly", "0.8"), (f"{BASE_URL}/giris.html", "yearly", "0.3")]
     for post in all_blog_posts:
         urls.append((f"{BASE_URL}/blog/{post['slug']}.html", "monthly", "0.6"))
     for slug, *_ in COMPARISONS:

@@ -2,7 +2,10 @@
   "rewrites": [
     { "source": "/pazar.html", "destination": "/api/pazar-meta" },
     { "source": "/pazar", "destination": "/api/pazar-meta" },
-    { "source": "/sitemap-pazar.xml", "destination": "/api/sitemap-pazar" }
+    { "source": "/sitemap-pazar.xml", "destination": "/api/sitemap-pazar" },
+    { "source": "/parca.html", "destination": "/api/parca-meta" },
+    { "source": "/parca/:no", "destination": "/api/parca-meta?no=:no" },
+    { "source": "/sitemap-parca.xml", "destination": "/api/sitemap-parca" }
   ],
   "headers": [
     {

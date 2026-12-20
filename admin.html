@@ -25,6 +25,13 @@
   .admin-btn-reject { background: #ef4444; color: #fff; }
   .admin-btn-undo { background: #e5e7eb; color: #111; }
   #adminGate { text-align: center; padding: 60px 20px; }
+  .parca-form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .parca-form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--text-dim); }
+  .parca-form-grid input, .parca-form-grid select, textarea { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px; font-weight: 400; color: var(--text); }
+  #pfImportMap { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  #pfImportMap label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--text-dim); }
+  #pfImportPreview table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  #pfImportPreview td, #pfImportPreview th { border: 1px solid var(--border); padding: 4px 8px; }
 </style>
 </head>
 <body>
@@ -59,6 +66,57 @@
     <div class="admin-tabs">
       <button type="button" class="admin-tab-btn active" data-tab="pazar">Pazar Talepleri</button>
       <button type="button" class="admin-tab-btn" data-tab="teklif">Teklif Talepleri</button>
+      <button type="button" class="admin-tab-btn" data-tab="parca">Yedek Parça</button>
+    </div>
+
+    <div id="tabParca" style="display:none">
+      <div class="admin-card">
+        <h3 style="margin-top:0" id="parcaFormTitle">Yeni Parça Ekle</h3>
+        <div class="parca-form-grid">
+          <label>OEM Parça No*<input type="text" id="pfOemNo"></label>
+          <label>Muadil Numaralar (virgülle ayrılmış)<input type="text" id="pfAltNo"></label>
+          <label>Ad (TR)*<input type="text" id="pfAdTr"></label>
+          <label>Ad (EN)<input type="text" id="pfAdEn"></label>
+          <label>Marka<input type="text" id="pfMarka"></label>
+          <label>Model<input type="text" id="pfModel"></label>
+          <label>Motor Modeli<input type="text" id="pfMotor"></label>
+          <label>Kategori<input type="text" id="pfKategori" placeholder="hidrolik pompa, filtre, enjektör..."></label>
+          <label>Seri No Uyumu<input type="text" id="pfSeriUyum"></label>
+          <label>Görsel URL<input type="text" id="pfGorsel"></label>
+          <label>Kaynak<input type="text" id="pfKaynak"></label>
+          <label>Lisans<input type="text" id="pfLisans"></label>
+          <label>Doğrulama Durumu
+            <select id="pfDogrulama"><option value="dogrulanmamis">Doğrulanmamış</option><option value="dogrulanmis">Doğrulanmış</option></select>
+          </label>
+          <label>Aktif
+            <select id="pfAktif"><option value="true">Evet (yayında)</option><option value="false">Hayır (gizli)</option></select>
+          </label>
+        </div>
+        <label style="display:block;margin-top:8px">Açıklama<textarea id="pfAciklama" rows="2" style="width:100%"></textarea></label>
+        <div class="admin-actions">
+          <button type="button" class="admin-btn-approve" id="pfSaveBtn">Kaydet</button>
+          <button type="button" class="admin-btn-undo" id="pfCancelBtn" style="display:none">İptal (Yeni Kayıt)</button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="margin-top:0">Toplu İçe Aktarma (CSV)</h3>
+        <p class="calc-note">CSV dosyası seçin, sütunları eşleştirin, önizleyin ve içe aktarın. Mevcut OEM numarası eşleşirse kayıt güncellenir (üzerine yazılır).</p>
+        <input type="file" id="pfCsvFile" accept=".csv">
+        <div id="pfImportMapWrap" style="display:none;margin-top:12px">
+          <div id="pfImportMap"></div>
+          <div id="pfImportPreview" style="overflow-x:auto;margin-top:10px"></div>
+          <div class="admin-actions">
+            <button type="button" class="admin-btn-approve" id="pfImportBtn">İçe Aktar</button>
+          </div>
+          <p id="pfImportResult" class="calc-note"></p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <input type="text" id="pfSearchInput" class="parca-search-input" placeholder="Parça ara (OEM no, ad, marka)...">
+      </div>
+      <div id="parcaList">Yükleniyor...</div>
     </div>
 
     <div id="tabPazar">
