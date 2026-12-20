@@ -71,7 +71,7 @@
     return (
       '<div class="parca-row"><b>' + t("crossRefs") + ":</b> " +
       altNo.map(function (n) {
-        return '<a class="parca-chip" href="parca/' + encodeURIComponent(n) + '">' + esc(n) + "</a>";
+        return '<a class="parca-chip" href="/parca/' + encodeURIComponent(n) + '">' + esc(n) + "</a>";
       }).join(" ") +
       "</div>"
     );
@@ -112,8 +112,8 @@
       '<div class="parca-actions">' +
       '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + waLink(waQuoteText) + '">' + t("btnQuote") + "</a>" +
       '<a class="btn btn-secondary" target="_blank" rel="noopener" href="' + waLink(waQuoteText) + '">' + t("btnWa") + "</a>" +
-      '<a class="btn btn-secondary" href="pazar.html">' + t("btnHaveIt") + "</a>" +
-      '<a class="btn btn-secondary" href="pazar.html">' + t("btnWant") + "</a>" +
+      '<a class="btn btn-secondary" href="/pazar.html">' + t("btnHaveIt") + "</a>" +
+      '<a class="btn btn-secondary" href="/pazar.html">' + t("btnWant") + "</a>" +
       "</div>" +
       "</div>";
   }
@@ -139,7 +139,7 @@
       var title = partTitle(p);
       return (
         '<div class="admin-card">' +
-        '<div class="admin-card-top"><strong><a href="parca/' + encodeURIComponent(p.oem_no) + '">' + esc(title) + "</a></strong></div>" +
+        '<div class="admin-card-top"><strong><a href="/parca/' + encodeURIComponent(p.oem_no) + '">' + esc(title) + "</a></strong></div>" +
         '<div class="parca-row"><b>' + t("oemNo") + ":</b> " + esc(p.oem_no) + (p.marka ? " · " + esc(p.marka) : "") + (p.model ? " · " + esc(p.model) : "") + "</div>" +
         "</div>"
       );
@@ -214,7 +214,7 @@
             document.getElementById("parcaRoot").innerHTML = val ? '<p class="calc-note">' + t("typeMore") + "</p>" : "";
             return;
           }
-          history.replaceState(null, "", "parca.html");
+          history.replaceState(null, "", "/parca.html");
           document.getElementById("parcaRoot").innerHTML = '<p class="calc-note">' + t("searching") + "</p>";
           searchParts(val);
         }, 400);
